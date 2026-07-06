@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>超星学习通自动刷课助手 — 安装指南</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;background:#f5f5f7;color:#1d1d1f;line-height:1.6}
+  .hero{text-align:center;padding:60px 20px 40px;background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);color:#fff}
+  .hero h1{font-size:2.4em;font-weight:700;margin-bottom:10px}
+  .hero p{font-size:1.1em;opacity:0.9;max-width:600px;margin:0 auto}
+  .hero .badges{margin-top:16px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+  .hero .badge{background:rgba(255,255,255,0.2);padding:4px 14px;border-radius:20px;font-size:0.85em}
+  .container{max-width:800px;margin:0 auto;padding:30px 20px}
+  .step-card{background:#fff;border-radius:16px;padding:28px;margin-bottom:20px;box-shadow:0 2px 12px rgba(0,0,0,0.06)}
+  .step-card h2{font-size:1.3em;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+  .step-num{display:inline-flex;width:32px;height:32px;border-radius:50%;background:#667eea;color:#fff;align-items:center;justify-content:center;font-size:0.9em;font-weight:700;flex-shrink:0}
+  .step-card .desc{color:#6e6e73;font-size:0.95em;margin-bottom:16px}
+  .method-tabs{display:flex;gap:0;margin-bottom:24px;border-radius:12px;overflow:hidden;border:2px solid #e8e8ed}
+  .method-tab{flex:1;padding:14px;text-align:center;font-weight:600;cursor:pointer;background:#f5f5f7;color:#6e6e73;border:none;font-size:1em;transition:all .2s}
+  .method-tab.active{background:#667eea;color:#fff}
+  .method-content{display:none}
+  .method-content.active{display:block}
+  .code-box{background:#1d1d1f;border-radius:10px;padding:16px;margin:12px 0;overflow-x:auto;position:relative}
+  .code-box code{color:#a8ff60;font-family:"SF Mono","Fira Code",Consolas,monospace;font-size:0.88em;word-break:break-all;white-space:pre-wrap}
+  .copy-btn{position:absolute;top:8px;right:8px;background:#667eea;color:#fff;border:none;padding:6px 14px;border-radius:6px;cursor:pointer;font-size:0.85em;font-weight:600;transition:background .2s}
+  .copy-btn:hover{background:#5568d3}
+  .copy-btn.copied{background:#34c759}
+  .tip-box{background:#e8f4fd;border-left:4px solid #0071e3;border-radius:8px;padding:14px 16px;margin:14px 0;font-size:0.92em}
+  .tip-box.warn{background:#fff4e6;border-left-color:#ff9500}
+  .tip-box.success{background:#e8f8e8;border-left-color:#34c759}
+  .sub-step{padding:12px 0;border-bottom:1px solid #f0f0f0}
+  .sub-step:last-child{border-bottom:none}
+  .sub-step .num{display:inline-block;width:24px;height:24px;border-radius:50%;background:#e8e8ed;color:#1d1d1f;text-align:center;line-height:24px;font-size:0.8em;font-weight:600;margin-right:8px}
+  .sub-step strong{color:#1d1d1f}
+  .faq{background:#fff;border-radius:16px;padding:28px;margin-bottom:20px;box-shadow:0 2px 12px rgba(0,0,0,0.06)}
+  .faq h2{font-size:1.3em;margin-bottom:16px}
+  .faq-item{padding:14px 0;border-bottom:1px solid #f0f0f0}
+  .faq-item:last-child{border-bottom:none}
+  .faq-item .q{font-weight:600;color:#1d1d1f;margin-bottom:6px}
+  .faq-item .a{color:#6e6e73;font-size:0.93em}
+  footer{text-align:center;padding:30px 20px;color:#86868b;font-size:0.85em}
+  .btn-primary{display:inline-block;background:#667eea;color:#fff;padding:12px 28px;border-radius:10px;text-decoration:none;font-weight:600;margin-top:12px;transition:background .2s}
+  .btn-primary:hover{background:#5568d3}
+  .hidden{display:none}
+  @media(max-width:600px){
+    .hero h1{font-size:1.8em}
+    .step-card{padding:20px}
+    .method-tab{padding:10px;font-size:0.9em}
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>🎓 超星刷课助手</h1>
+  <p>自动 2 倍速播放 · 视频播完自动跳下一节 · 自动点击播放按钮</p>
+  <div class="badges">
+    <span class="badge">✅ 无需安装插件</span>
+    <span class="badge">⚡ 2倍速</span>
+    <span class="badge">🔄 全自动</span>
+    <span class="badge">📖 免费开源</span>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- 方式选择 -->
+  <div class="method-tabs">
+    <button class="method-tab active" onclick="switchMethod('bookmark')">方式一：书签（推荐）</button>
+    <button class="method-tab" onclick="switchMethod('console')">方式二：控制台粘贴</button>
+  </div>
+
+  <!-- 方式一：书签 -->
+  <div class="method-content active" id="m-bookmark">
+
+    <div class="step-card">
+      <h2><span class="step-num">1</span> 创建任意书签</h2>
+      <p class="desc">先随便收藏当前页面，建一个普通书签</p>
+      <div class="sub-step">
+        <span class="num">A</span><strong>显示书签栏</strong>：按 <code>Ctrl + Shift + B</code>（Mac 按 <code>Cmd + Shift + B</code>）
+      </div>
+      <div class="sub-step">
+        <span class="num">B</span><strong>收藏当前页面</strong>：按 <code>Ctrl + D</code>（Mac 按 <code>Cmd + D</code>），点击「完成」
+      </div>
+    </div>
+
+    <div class="step-card">
+      <h2><span class="step-num">2</span> 编辑书签 URL</h2>
+      <p class="desc">这一步最关键！必须用"编辑"方式改 URL，不能直接新建</p>
+      <div class="sub-step">
+        <span class="num">A</span><strong>右键</strong>刚才创建的书签 → 点击 <strong>「编辑」</strong>（Chrome）或 <strong>「编辑网址」</strong>（Edge）
+      </div>
+      <div class="sub-step">
+        <span class="num">B</span>把 <strong>名称</strong> 改成：<code>刷课助手</code>
+      </div>
+      <div class="sub-step">
+        <span class="num">C</span>把 <strong>URL</strong> 栏内容<strong>全部删除</strong>，粘贴下方代码 👇
+      </div>
+
+      <div class="code-box">
+        <button class="copy-btn" onclick="copyCode(this,'bookmark-code')">复制代码</button>
+        <code id="bookmark-code">javascript:(function(){var s=document.createElement('script');s.src='https://yymushroom.github.io/cx-helper/cx-autoplay.js?t='+Date.now();document.head.appendChild(s);})();</code>
+      </div>
+
+      <div class="tip-box warn">
+        ⚠️ <strong>常见问题：</strong>如果粘贴后 URL 栏开头没有 <code>javascript:</code>，说明被浏览器自动去掉了，需要手动在开头补上 <code>javascript:</code>
+      </div>
+
+      <div class="sub-step">
+        <span class="num">D</span>点击 <strong>「保存」</strong>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <h2><span class="step-num">3</span> 开始使用</h2>
+      <p class="desc">书签只需创建一次，以后每次刷课点一下就行</p>
+      <div class="sub-step">
+        <span class="num">A</span>登录平台，打开任意课程的视频播放页面
+      </div>
+      <div class="sub-step">
+        <span class="num">B</span>点击书签栏的 <strong>「刷课助手」</strong> 书签
+      </div>
+      <div class="sub-step">
+        <span class="num">C</span>页面右上角出现 <strong>紫色 🎓 浮窗</strong> 就说明启动成功
+      </div>
+      <div class="sub-step">
+        <span class="num">D</span>全自动：2倍速播放 → 播完自动滚动点击"下一节" → 自动点播放按钮 → 继续刷课
+      </div>
+      <div class="tip-box success">
+        ✅ 挂着就行，不用管了。浮窗里可以手动开关倍速、手动触发下一节
+      </div>
+    </div>
+
+  </div>
+
+  <!-- 方式二：控制台 -->
+  <div class="method-content" id="m-console">
+
+    <div class="step-card">
+      <h2><span class="step-num">1</span> 打开视频页面</h2>
+      <p class="desc">登录平台，进入任意课程的视频播放页面</p>
+    </div>
+
+    <div class="step-card">
+      <h2><span class="step-num">2</span> 打开浏览器控制台</h2>
+      <p class="desc">按 F12 打开开发者工具</p>
+      <div class="sub-step">
+        <span class="num">A</span>按 <strong>F12</strong>（或右键 → 检查）
+      </div>
+      <div class="sub-step">
+        <span class="num">B</span>点击顶部的 <strong>「Console」</strong>（控制台）标签
+      </div>
+    </div>
+
+    <div class="step-card">
+      <h2><span class="step-num">3</span> 粘贴脚本并运行</h2>
+      <p class="desc">点击下方按钮复制脚本代码，粘贴到控制台按回车</p>
+      <a class="btn-primary" href="https://yymushroom.github.io/cx-helper/cx-autoplay.js" target="_blank">📋 打开脚本文件（全选复制）</a>
+      <div class="tip-box">
+        💡 打开后按 <code>Ctrl + A</code> 全选，<code>Ctrl + C</code> 复制，然后粘贴到控制台，按 <strong>回车</strong>
+      </div>
+      <div class="tip-box success">
+        ✅ 右上角出现紫色 🎓 浮窗就成功了
+      </div>
+      <div class="tip-box warn">
+        ⚠️ 控制台方式每次打开新页面需重新粘贴。推荐使用<strong>方式一（书签）</strong>一次设置永久使用
+      </div>
+    </div>
+
+  </div>
+
+  <!-- FAQ -->
+  <div class="faq">
+    <h2>❓ 常见问题</h2>
+
+    <div class="faq-item">
+      <div class="q">点击书签后没反应？</div>
+      <div class="a">检查书签 URL 是否以 <code>javascript:</code> 开头。浏览器可能会自动去掉这个前缀，需要手动补上。推荐用"先收藏页面 → 右键编辑 URL"的方式创建书签。</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="q">视频没有变成2倍速？</div>
+      <div class="a">脚本会自动将视频设为2倍速。如果平台强制重置倍速，脚本会在0.5秒内重新设置。可以在浮窗里确认当前倍速状态。</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="q">视频播完没有自动跳下一节？</div>
+      <div class="a">可能是"下一节"按钮的样式不在脚本匹配范围内。按 F12 → 检查"下一节"按钮 → 把它的 class 名发给开发者，会很快更新适配。</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="q">脚本能同时刷多个标签页吗？</div>
+      <div class="a">可以。每个标签页独立运行，互不影响。但建议同时不超过3个，避免触发平台风控。</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="q">会被平台检测到吗？</div>
+      <div class="a">脚本模拟正常播放行为（不快进、不跳过），倍速也是平台自带功能。但任何自动化都有风险，建议适度使用。</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="q">浮窗可以移动吗？</div>
+      <div class="a">可以。按住浮窗标题栏拖拽即可移动位置。</div>
+    </div>
+  </div>
+
+  <footer>
+    <p>超星学习通自动刷课助手 v5 · 基于 GitHub Pages 托管</p>
+    <p>仅供学习交流使用 · 请遵守平台相关规定</p>
+  </footer>
+
+</div>
+
+<script>
+function switchMethod(method){
+  document.querySelectorAll('.method-tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.method-content').forEach(c=>c.classList.remove('active'));
+  if(method==='bookmark'){
+    document.querySelectorAll('.method-tab')[0].classList.add('active');
+    document.getElementById('m-bookmark').classList.add('active');
+  }else{
+    document.querySelectorAll('.method-tab')[1].classList.add('active');
+    document.getElementById('m-console').classList.add('active');
+  }
+}
+
+function copyCode(btn,id){
+  var code=document.getElementById(id).textContent;
+  navigator.clipboard.writeText(code).then(function(){
+    btn.textContent='已复制 ✓';
+    btn.classList.add('copied');
+    setTimeout(function(){
+      btn.textContent='复制代码';
+      btn.classList.remove('copied');
+    },2000);
+  });
+}
+</script>
+
+</body>
+</html>
