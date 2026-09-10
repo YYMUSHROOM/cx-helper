@@ -3,51 +3,73 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>超星学习通自动刷课助手 — 安装指南</title>
+<title>超星刷课助手 · 完整操作手册</title>
 <style>
   *{margin:0;padding:0;box-sizing:border-box}
-  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;background:#f5f5f7;color:#1d1d1f;line-height:1.6}
-  .hero{text-align:center;padding:60px 20px 40px;background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);color:#fff}
-  .hero h1{font-size:2.4em;font-weight:700;margin-bottom:10px}
-  .hero p{font-size:1.1em;opacity:0.9;max-width:600px;margin:0 auto}
-  .hero .badges{margin-top:16px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
-  .hero .badge{background:rgba(255,255,255,0.2);padding:4px 14px;border-radius:20px;font-size:0.85em}
-  .container{max-width:800px;margin:0 auto;padding:30px 20px}
-  .step-card{background:#fff;border-radius:16px;padding:28px;margin-bottom:20px;box-shadow:0 2px 12px rgba(0,0,0,0.06)}
-  .step-card h2{font-size:1.3em;margin-bottom:6px;display:flex;align-items:center;gap:8px}
-  .step-num{display:inline-flex;width:32px;height:32px;border-radius:50%;background:#667eea;color:#fff;align-items:center;justify-content:center;font-size:0.9em;font-weight:700;flex-shrink:0}
-  .step-card .desc{color:#6e6e73;font-size:0.95em;margin-bottom:16px}
-  .method-tabs{display:flex;gap:0;margin-bottom:24px;border-radius:12px;overflow:hidden;border:2px solid #e8e8ed}
-  .method-tab{flex:1;padding:14px;text-align:center;font-weight:600;cursor:pointer;background:#f5f5f7;color:#6e6e73;border:none;font-size:1em;transition:all .2s}
-  .method-tab.active{background:#667eea;color:#fff}
-  .method-content{display:none}
-  .method-content.active{display:block}
-  .code-box{background:#1d1d1f;border-radius:10px;padding:16px;margin:12px 0;overflow-x:auto;position:relative}
-  .code-box code{color:#a8ff60;font-family:"SF Mono","Fira Code",Consolas,monospace;font-size:0.88em;word-break:break-all;white-space:pre-wrap}
-  .copy-btn{position:absolute;top:8px;right:8px;background:#667eea;color:#fff;border:none;padding:6px 14px;border-radius:6px;cursor:pointer;font-size:0.85em;font-weight:600;transition:background .2s}
-  .copy-btn:hover{background:#5568d3}
-  .copy-btn.copied{background:#34c759}
-  .tip-box{background:#e8f4fd;border-left:4px solid #0071e3;border-radius:8px;padding:14px 16px;margin:14px 0;font-size:0.92em}
-  .tip-box.warn{background:#fff4e6;border-left-color:#ff9500}
-  .tip-box.success{background:#e8f8e8;border-left-color:#34c759}
-  .sub-step{padding:12px 0;border-bottom:1px solid #f0f0f0}
-  .sub-step:last-child{border-bottom:none}
-  .sub-step .num{display:inline-block;width:24px;height:24px;border-radius:50%;background:#e8e8ed;color:#1d1d1f;text-align:center;line-height:24px;font-size:0.8em;font-weight:600;margin-right:8px}
-  .sub-step strong{color:#1d1d1f}
-  .faq{background:#fff;border-radius:16px;padding:28px;margin-bottom:20px;box-shadow:0 2px 12px rgba(0,0,0,0.06)}
-  .faq h2{font-size:1.3em;margin-bottom:16px}
-  .faq-item{padding:14px 0;border-bottom:1px solid #f0f0f0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;background:#f5f5f7;color:#1d1d1f;line-height:1.7}
+  .hero{text-align:center;padding:56px 20px 40px;background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);color:#fff}
+  .hero h1{font-size:2.3em;font-weight:700;margin-bottom:10px}
+  .hero p{font-size:1.05em;opacity:.92;max-width:620px;margin:0 auto}
+  .ver-pill{display:inline-block;margin-top:18px;background:rgba(255,255,255,.22);padding:7px 18px;border-radius:20px;font-size:.9em;font-weight:600}
+  .container{max-width:820px;margin:0 auto;padding:28px 20px 10px}
+
+  .notice{background:#fff8e6;border:2px solid #ffc107;border-radius:14px;padding:20px 22px;margin-bottom:22px}
+  .notice .big{font-size:1.12em;font-weight:700;color:#8a5a00;display:block;margin-bottom:8px}
+  .notice p{color:#6b4c00;font-size:.95em}
+
+  .copy-hero{background:#fff;border-radius:16px;padding:30px 24px;margin-bottom:26px;box-shadow:0 4px 20px rgba(102,126,234,.18);text-align:center;border:2px solid #e3e6ff}
+  .copy-hero h2{font-size:1.25em;margin-bottom:6px}
+  .copy-hero .sub{color:#6e6e73;font-size:.92em;margin-bottom:20px}
+  .big-btn{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;border:none;padding:18px 44px;border-radius:14px;font-size:1.18em;font-weight:700;cursor:pointer;box-shadow:0 6px 20px rgba(102,126,234,.4);transition:transform .15s,box-shadow .15s}
+  .big-btn:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(102,126,234,.5)}
+  .big-btn:active{transform:translateY(0)}
+  .big-btn.ok{background:linear-gradient(135deg,#34c759,#28a745);box-shadow:0 6px 20px rgba(52,199,89,.4)}
+  .big-btn.err{background:linear-gradient(135deg,#ff9500,#e08600);box-shadow:none}
+  .copy-meta{margin-top:14px;font-size:.86em;color:#86868b;min-height:20px}
+
+  h2.sec{font-size:1.3em;margin:34px 0 16px;padding-left:12px;border-left:4px solid #667eea}
+
+  .step-card{background:#fff;border-radius:16px;padding:24px;margin-bottom:16px;box-shadow:0 2px 12px rgba(0,0,0,.06)}
+  .step-card h3{font-size:1.12em;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+  .step-num{display:inline-flex;width:30px;height:30px;border-radius:50%;background:#667eea;color:#fff;align-items:center;justify-content:center;font-size:.88em;font-weight:700;flex-shrink:0}
+  .sub{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid #f2f2f5;font-size:.95em}
+  .sub:last-child{border-bottom:none}
+  .sub .dot{flex-shrink:0;width:22px;height:22px;border-radius:50%;background:#eef0fb;color:#667eea;text-align:center;line-height:22px;font-size:.78em;font-weight:700;margin-top:2px}
+  .sub .txt{flex:1;color:#3a3a3c}
+  kbd{display:inline-block;background:#f0f0f3;border:1px solid #d8d8dd;border-bottom-width:2px;border-radius:5px;padding:1px 7px;font-family:inherit;font-size:.85em;font-weight:600;color:#1d1d1f;margin:0 2px}
+  code{background:#f0f0f3;border-radius:4px;padding:1px 6px;font-family:"SF Mono",Consolas,monospace;font-size:.87em;color:#c7254e;word-break:break-all}
+
+  .tip{border-radius:10px;padding:13px 16px;margin:12px 0;font-size:.9em;border-left:4px solid #0071e3;background:#e8f4fd;color:#0a4a80}
+  .tip.warn{border-left-color:#ff9500;background:#fff4e6;color:#8a5a00}
+  .tip.ok{border-left-color:#34c759;background:#e8f8e8;color:#1a6b2e}
+
+  .code-box{background:#1d1d1f;border-radius:10px;padding:16px;margin:12px 0;position:relative;overflow-x:auto}
+  .code-box code{color:#a8ff60;background:none;font-size:.84em;white-space:pre-wrap;word-break:break-all}
+  .copy-mini{position:absolute;top:9px;right:9px;background:#667eea;color:#fff;border:none;padding:6px 13px;border-radius:6px;cursor:pointer;font-size:.82em;font-weight:600}
+  .copy-mini.ok{background:#34c759}
+
+  .explain{background:#fff;border-radius:16px;padding:24px;margin:26px 0;box-shadow:0 2px 12px rgba(0,0,0,.06)}
+  .explain h3{font-size:1.12em;margin-bottom:12px}
+  .explain ul{list-style:none}
+  .explain li{padding:8px 0 8px 26px;position:relative;font-size:.94em;color:#3a3a3c}
+  .explain li::before{content:"✔";position:absolute;left:0;color:#34c759;font-weight:700}
+
+  .faq{background:#fff;border-radius:16px;padding:24px;margin:26px 0;box-shadow:0 2px 12px rgba(0,0,0,.06)}
+  .faq h3{font-size:1.12em;margin-bottom:14px}
+  .faq-item{padding:13px 0;border-bottom:1px solid #f2f2f5}
   .faq-item:last-child{border-bottom:none}
-  .faq-item .q{font-weight:600;color:#1d1d1f;margin-bottom:6px}
-  .faq-item .a{color:#6e6e73;font-size:0.93em}
-  footer{text-align:center;padding:30px 20px;color:#86868b;font-size:0.85em}
-  .btn-primary{display:inline-block;background:#667eea;color:#fff;padding:12px 28px;border-radius:10px;text-decoration:none;font-weight:600;margin-top:12px;transition:background .2s}
-  .btn-primary:hover{background:#5568d3}
-  .hidden{display:none}
+  .faq-item .q{font-weight:600;margin-bottom:5px;color:#1d1d1f;font-size:.96em}
+  .faq-item .a{color:#6e6e73;font-size:.9em}
+
+  .share{background:linear-gradient(135deg,#f3f0ff,#eef4ff);border-radius:16px;padding:24px;margin:26px 0;border:1px solid #e0e4ff}
+  .share h3{font-size:1.12em;margin-bottom:10px}
+  .share .url{background:#fff;border:1px solid #d8dcf5;border-radius:10px;padding:13px 16px;font-family:Consolas,monospace;font-size:.9em;color:#4a4fd8;word-break:break-all;margin:10px 0}
+
+  footer{text-align:center;padding:34px 20px;color:#86868b;font-size:.84em}
   @media(max-width:600px){
-    .hero h1{font-size:1.8em}
-    .step-card{padding:20px}
-    .method-tab{padding:10px;font-size:0.9em}
+    .hero h1{font-size:1.7em}
+    .step-card,.explain,.faq,.share{padding:18px}
+    .big-btn{padding:16px 26px;font-size:1.02em}
   }
 </style>
 </head>
@@ -56,197 +78,220 @@
 <div class="hero">
   <h1>🎓 超星刷课助手</h1>
   <p>自动 2 倍速播放 · 视频播完自动跳下一节 · 自动点击播放按钮</p>
-  <div class="badges">
-    <span class="badge">✅ 无需安装插件</span>
-    <span class="badge">⚡ 2倍速</span>
-    <span class="badge">🔄 全自动</span>
-    <span class="badge">📖 免费开源</span>
-  </div>
+  <div class="ver-pill" id="verPill">⏳ 正在读取最新版本…</div>
 </div>
 
 <div class="container">
 
-  <!-- 方式选择 -->
-  <div class="method-tabs">
-    <button class="method-tab active" onclick="switchMethod('bookmark')">方式一：书签（推荐）</button>
-    <button class="method-tab" onclick="switchMethod('console')">方式二：控制台粘贴</button>
+  <div class="notice">
+    <span class="big">🔑 最重要的一句话：你永远不需要"更新"脚本</span>
+    <p>本页面显示的<strong>永远是最新版</strong>。每次刷课前，只要打开本页 → 点一下"一键复制" → 粘贴到控制台就行。脚本以后无论怎么升级，你都不用做任何额外操作。</p>
   </div>
 
-  <!-- 方式一：书签 -->
-  <div class="method-content active" id="m-bookmark">
-
-    <div class="step-card">
-      <h2><span class="step-num">1</span> 创建任意书签</h2>
-      <p class="desc">先随便收藏当前页面，建一个普通书签</p>
-      <div class="sub-step">
-        <span class="num">A</span><strong>显示书签栏</strong>：按 <code>Ctrl + Shift + B</code>（Mac 按 <code>Cmd + Shift + B</code>）
-      </div>
-      <div class="sub-step">
-        <span class="num">B</span><strong>收藏当前页面</strong>：按 <code>Ctrl + D</code>（Mac 按 <code>Cmd + D</code>），点击「完成」
-      </div>
-    </div>
-
-    <div class="step-card">
-      <h2><span class="step-num">2</span> 编辑书签 URL</h2>
-      <p class="desc">这一步最关键！必须用"编辑"方式改 URL，不能直接新建</p>
-      <div class="sub-step">
-        <span class="num">A</span><strong>右键</strong>刚才创建的书签 → 点击 <strong>「编辑」</strong>（Chrome）或 <strong>「编辑网址」</strong>（Edge）
-      </div>
-      <div class="sub-step">
-        <span class="num">B</span>把 <strong>名称</strong> 改成：<code>刷课助手</code>
-      </div>
-      <div class="sub-step">
-        <span class="num">C</span>把 <strong>URL</strong> 栏内容<strong>全部删除</strong>，粘贴下方代码 👇
-      </div>
-
-      <div class="code-box">
-        <button class="copy-btn" onclick="copyCode(this,'bookmark-code')">复制代码</button>
-        <code id="bookmark-code">javascript:(function(){var s=document.createElement('script');s.src='https://yymushroom.github.io/cx-helper/cx-autoplay.js?t='+Date.now();document.head.appendChild(s);})();</code>
-      </div>
-
-      <div class="tip-box warn">
-        ⚠️ <strong>常见问题：</strong>如果粘贴后 URL 栏开头没有 <code>javascript:</code>，说明被浏览器自动去掉了，需要手动在开头补上 <code>javascript:</code>
-      </div>
-
-      <div class="sub-step">
-        <span class="num">D</span>点击 <strong>「保存」</strong>
-      </div>
-    </div>
-
-    <div class="step-card">
-      <h2><span class="step-num">3</span> 开始使用</h2>
-      <p class="desc">书签只需创建一次，以后每次刷课点一下就行</p>
-      <div class="sub-step">
-        <span class="num">A</span>登录平台，打开任意课程的视频播放页面
-      </div>
-      <div class="sub-step">
-        <span class="num">B</span>点击书签栏的 <strong>「刷课助手」</strong> 书签
-      </div>
-      <div class="sub-step">
-        <span class="num">C</span>页面右上角出现 <strong>紫色 🎓 浮窗</strong> 就说明启动成功
-      </div>
-      <div class="sub-step">
-        <span class="num">D</span>全自动：2倍速播放 → 播完自动滚动点击"下一节" → 自动点播放按钮 → 继续刷课
-      </div>
-      <div class="tip-box success">
-        ✅ 挂着就行，不用管了。浮窗里可以手动开关倍速、手动触发下一节
-      </div>
-    </div>
-
+  <!-- 一键复制 -->
+  <div class="copy-hero">
+    <h2>📋 第一步：一键复制最新脚本</h2>
+    <div class="sub">点下面的按钮，完整脚本会复制到你的剪贴板</div>
+    <button class="big-btn" id="bigCopy" onclick="doCopy()">📋 一键复制最新脚本</button>
+    <div class="copy-meta" id="copyMeta">正在加载…</div>
   </div>
 
-  <!-- 方式二：控制台 -->
-  <div class="method-content" id="m-console">
+  <!-- 详细步骤 -->
+  <h2 class="sec">完整操作步骤（第一次使用）</h2>
 
-    <div class="step-card">
-      <h2><span class="step-num">1</span> 打开视频页面</h2>
-      <p class="desc">登录平台，进入任意课程的视频播放页面</p>
-    </div>
+  <div class="step-card">
+    <h3><span class="step-num">1</span> 打开课程视频页面</h3>
+    <div class="sub"><span class="dot">A</span><span class="txt">浏览器里登录继续教育平台，进入任意一门课程</span></div>
+    <div class="sub"><span class="dot">B</span><span class="txt">点开任意一节课的<strong>视频播放页面</strong>（就是你平时看视频的那个页面）</span></div>
+    <div class="tip">💡 先让视频停在页面上就行，暂时不用点播放，脚本会自己处理。</div>
+  </div>
 
-    <div class="step-card">
-      <h2><span class="step-num">2</span> 打开浏览器控制台</h2>
-      <p class="desc">按 F12 打开开发者工具</p>
-      <div class="sub-step">
-        <span class="num">A</span>按 <strong>F12</strong>（或右键 → 检查）
-      </div>
-      <div class="sub-step">
-        <span class="num">B</span>点击顶部的 <strong>「Console」</strong>（控制台）标签
-      </div>
-    </div>
+  <div class="step-card">
+    <h3><span class="step-num">2</span> 打开浏览器控制台</h3>
+    <div class="sub"><span class="dot">A</span><span class="txt">在视频页面上按键盘 <kbd>F12</kbd>（笔记本可能要按 <kbd>Fn</kbd>+<kbd>F12</kbd>）</span></div>
+    <div class="sub"><span class="dot">B</span><span class="txt">页面右侧或下方会弹出一个开发者工具面板</span></div>
+    <div class="sub"><span class="dot">C</span><span class="txt">在面板顶部找到并点击 <strong>「Console」</strong> 标签（中文版叫「控制台」）</span></div>
+    <div class="tip warn">⚠️ 如果看不到 Console 标签，点面板顶部那个 <strong>»</strong> 更多按钮，里面能找到。</div>
+  </div>
 
-    <div class="step-card">
-      <h2><span class="step-num">3</span> 粘贴脚本并运行</h2>
-      <p class="desc">点击下方按钮复制脚本代码，粘贴到控制台按回车</p>
-      <a class="btn-primary" href="https://yymushroom.github.io/cx-helper/cx-autoplay.js" target="_blank">📋 打开脚本文件（全选复制）</a>
-      <div class="tip-box">
-        💡 打开后按 <code>Ctrl + A</code> 全选，<code>Ctrl + C</code> 复制，然后粘贴到控制台，按 <strong>回车</strong>
-      </div>
-      <div class="tip-box success">
-        ✅ 右上角出现紫色 🎓 浮窗就成功了
-      </div>
-      <div class="tip-box warn">
-        ⚠️ 控制台方式每次打开新页面需重新粘贴。推荐使用<strong>方式一（书签）</strong>一次设置永久使用
-      </div>
-    </div>
+  <div class="step-card">
+    <h3><span class="step-num">3</span> 复制脚本</h3>
+    <div class="sub"><span class="dot">A</span><span class="txt">回到<strong>本页面</strong>，点上方的 <strong>「📋 一键复制最新脚本」</strong> 大按钮</span></div>
+    <div class="sub"><span class="dot">B</span><span class="txt">按钮变成绿色「✅ 已复制」就说明复制成功了</span></div>
+    <div class="tip">💡 如果本页和视频页在同一个浏览器窗口，可以用 <kbd>Ctrl</kbd>+<kbd>Tab</kbd> 来回切换标签页。</div>
+  </div>
 
+  <div class="step-card">
+    <h3><span class="step-num">4</span> 粘贴并运行</h3>
+    <div class="sub"><span class="dot">A</span><span class="txt">切回<strong>视频页面</strong>的 Console 控制台</span></div>
+    <div class="sub"><span class="dot">B</span><span class="txt">在控制台里按 <kbd>Ctrl</kbd>+<kbd>V</kbd> 粘贴</span></div>
+    <div class="sub"><span class="dot">C</span><span class="txt">按 <kbd>回车</kbd>（Enter）执行</span></div>
+    <div class="tip warn">⚠️ 如果控制台弹出警告提示要求输入「allow pasting」，照着提示手动输入 <code>allow pasting</code> 再按回车，然后重新粘贴即可。（Chrome 的安全保护，只需做一次）</div>
+  </div>
+
+  <div class="step-card">
+    <h3><span class="step-num">5</span> 确认启动成功</h3>
+    <div class="sub"><span class="dot">A</span><span class="txt">页面<strong>右上角</strong>出现一个<strong>紫色浮窗</strong>，写着「🎓 刷课 v6」</span></div>
+    <div class="sub"><span class="dot">B</span><span class="txt">视频自动变成 <strong>2 倍速</strong> 开始播放</span></div>
+    <div class="sub"><span class="dot">C</span><span class="txt">之后全自动：播完 → 滚到"下一节" → 点击 → 点播放按钮 → 继续</span></div>
+    <div class="tip ok">✅ 看到紫色浮窗就成功了！之后可以关掉控制台，挂着就行。</div>
+  </div>
+
+  <!-- 为什么不用更新 -->
+  <div class="explain">
+    <h3>❓ 为什么你永远不用"更新脚本"？</h3>
+    <ul>
+      <li>脚本放在 GitHub 上，是一个<strong>固定网址</strong>，本页面每次都从这个网址读取<strong>最新内容</strong></li>
+      <li>我这边一旦升级脚本，你<strong>下次打开本页点复制，拿到的就是新版</strong>，不需要你做任何事</li>
+      <li>你唯一要做的动作就是：<strong>打开本页 → 点复制 → 粘贴到控制台</strong>，仅此而已</li>
+      <li>不需要 GitHub 账号、不需要 token、不需要上传文件、不需要装任何插件</li>
+    </ul>
+  </div>
+
+  <!-- 每次使用 -->
+  <div class="explain">
+    <h3>🔁 以后每次刷课怎么做？</h3>
+    <ul>
+      <li>打开视频页面 → <kbd>F12</kbd> → Console</li>
+      <li>打开本页 → 点「一键复制」</li>
+      <li>切回视频页 → <kbd>Ctrl</kbd>+<kbd>V</kbd> → <kbd>回车</kbd></li>
+      <li>看到紫色浮窗，挂着就行</li>
+    </ul>
+    <div class="tip">💡 熟练之后整个流程不超过 10 秒。</div>
+  </div>
+
+  <!-- 分享 -->
+  <div class="share">
+    <h3>🤝 想分享给别人？</h3>
+    <p style="font-size:.94em;color:#4a4a6a">直接把下面这个网址发给他，对方打开后按同样的步骤操作即可，<strong>不需要你再教他任何东西</strong>：</p>
+    <div class="url">https://yymushroom.github.io/cx-helper/</div>
+    <div class="tip ok">✅ 页面里有一键复制按钮和图文步骤，对方照着做就行。</div>
   </div>
 
   <!-- FAQ -->
   <div class="faq">
-    <h2>❓ 常见问题</h2>
+    <h3>❓ 常见问题</h3>
 
     <div class="faq-item">
-      <div class="q">点击书签后没反应？</div>
-      <div class="a">检查书签 URL 是否以 <code>javascript:</code> 开头。浏览器可能会自动去掉这个前缀，需要手动补上。推荐用"先收藏页面 → 右键编辑 URL"的方式创建书签。</div>
+      <div class="q">点「一键复制」没反应 / 提示加载中？</div>
+      <div class="a">页面刚打开时需要 1~2 秒联网读取脚本，稍等一下再点。如果一直失败，刷新本页重试。</div>
     </div>
 
     <div class="faq-item">
-      <div class="q">视频没有变成2倍速？</div>
-      <div class="a">脚本会自动将视频设为2倍速。如果平台强制重置倍速，脚本会在0.5秒内重新设置。可以在浮窗里确认当前倍速状态。</div>
+      <div class="q">控制台粘贴后提示要输入 allow pasting？</div>
+      <div class="a">这是 Chrome 的安全保护。在控制台里手动输入 <code>allow pasting</code> 后回车，然后再粘贴一次脚本即可。只需做一次。</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="q">粘贴回车后没有任何反应？</div>
+      <div class="a">① 确认粘贴的是完整脚本（以 <code>//</code> 或 <code>/*</code> 开头的注释行开始）；② 确认在 Console 标签而不是 Elements 标签；③ 确认当前页面是视频播放页，不是平台首页。</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="q">视频没有变成 2 倍速？</div>
+      <div class="a">脚本会自动把视频设为 2 倍速，并在被平台重置时于 0.5 秒内重新设置。可以点浮窗确认当前倍速状态。</div>
     </div>
 
     <div class="faq-item">
       <div class="q">视频播完没有自动跳下一节？</div>
-      <div class="a">可能是"下一节"按钮的样式不在脚本匹配范围内。按 F12 → 检查"下一节"按钮 → 把它的 class 名发给开发者，会很快更新适配。</div>
+      <div class="a">可能是这个平台的"下一节"按钮样式比较特殊。按 <kbd>F12</kbd> → 用左上角的箭头工具点一下"下一节"按钮 → 把它的 class 名发给我，我加上就能修好。</div>
     </div>
 
     <div class="faq-item">
-      <div class="q">点击书签后页面没有任何变化？</div>
-      <div class="a">说明脚本被页面的安全策略（CSP）拦住了。请改用<strong>方式二（控制台粘贴）</strong>：F12 → Console → 粘贴脚本全部内容 → 回车。控制台方式不受 CSP 限制，100% 有效。</div>
-    </div>
-
-    <div class="faq-item">
-      <div class="q">v6 相比旧版有什么改进？</div>
-      <div class="a">① 支持多层 iframe 视频（超星视频常嵌两层）；② 每秒兜底检测，播放器不触发"播放结束"事件也能识别；③ 页面出现"100%"完成标识时同样触发跳转；④ 扩充了下一节按钮和播放按钮的匹配范围。</div>
-    </div>
-
-    <div class="faq-item">
-      <div class="q">脚本能同时刷多个标签页吗？</div>
-      <div class="a">可以。每个标签页独立运行，互不影响。但建议同时不超过3个，避免触发平台风控。</div>
+      <div class="q">每次都要重新粘贴，好麻烦？</div>
+      <div class="a">目前控制台方式是 100% 可靠的。书签方式虽然能免去每次粘贴，但会被部分平台的 CSP 安全策略拦截（你之前遇到过）。如果你想要，我可以帮你做一版免粘贴的方案。</div>
     </div>
 
     <div class="faq-item">
       <div class="q">会被平台检测到吗？</div>
-      <div class="a">脚本模拟正常播放行为（不快进、不跳过），倍速也是平台自带功能。但任何自动化都有风险，建议适度使用。</div>
-    </div>
-
-    <div class="faq-item">
-      <div class="q">浮窗可以移动吗？</div>
-      <div class="a">可以。按住浮窗标题栏拖拽即可移动位置。</div>
+      <div class="a">脚本模拟的是正常播放行为（不快进、不跳过章节），2 倍速也是平台自带功能。但任何自动化都存在一定风险，建议适度使用。</div>
     </div>
   </div>
 
   <footer>
-    <p>超星学习通自动刷课助手 v6 · 基于 GitHub Pages 托管</p>
+    <p>超星学习通自动刷课助手 v6 · 托管于 GitHub Pages</p>
     <p>仅供学习交流使用 · 请遵守平台相关规定</p>
   </footer>
 
 </div>
 
 <script>
-function switchMethod(method){
-  document.querySelectorAll('.method-tab').forEach(t=>t.classList.remove('active'));
-  document.querySelectorAll('.method-content').forEach(c=>c.classList.remove('active'));
-  if(method==='bookmark'){
-    document.querySelectorAll('.method-tab')[0].classList.add('active');
-    document.getElementById('m-bookmark').classList.add('active');
+var SCRIPT_TEXT = '';
+
+function loadScript(){
+  var meta = document.getElementById('copyMeta');
+  var pill = document.getElementById('verPill');
+  fetch('cx-autoplay.js?t=' + Date.now())
+    .then(function(r){
+      if(!r.ok) throw new Error('HTTP ' + r.status);
+      return r.text();
+    })
+    .then(function(t){
+      SCRIPT_TEXT = t;
+      var m = t.match(/刷课\s*v[0-9.]+/);
+      var ver = m ? m[0] : '最新版';
+      pill.textContent = '✅ 当前最新版本：' + ver;
+      meta.textContent = '脚本已就绪（' + t.length + ' 字符）· 点击上方按钮即可复制';
+    })
+    .catch(function(){
+      pill.textContent = '⚠️ 读取失败，请刷新本页重试';
+      meta.textContent = '加载失败，请检查网络后刷新页面';
+    });
+}
+
+function doCopy(){
+  var btn = document.getElementById('bigCopy');
+  var meta = document.getElementById('copyMeta');
+  if(!SCRIPT_TEXT){
+    btn.textContent = '⏳ 脚本还没加载好，请稍等…';
+    btn.classList.add('err');
+    setTimeout(function(){
+      btn.textContent = '📋 一键复制最新脚本';
+      btn.classList.remove('err');
+    }, 2000);
+    return;
+  }
+  function done(){
+    btn.textContent = '✅ 已复制！去控制台粘贴吧';
+    btn.classList.add('ok');
+    meta.textContent = '已复制到剪贴板 · 切回视频页面，按 Ctrl+V 粘贴后回车';
+    setTimeout(function(){
+      btn.textContent = '📋 一键复制最新脚本';
+      btn.classList.remove('ok');
+    }, 4000);
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(SCRIPT_TEXT).then(done).catch(function(){ fallbackCopy(done); });
   }else{
-    document.querySelectorAll('.method-tab')[1].classList.add('active');
-    document.getElementById('m-console').classList.add('active');
+    fallbackCopy(done);
   }
 }
 
-function copyCode(btn,id){
-  var code=document.getElementById(id).textContent;
-  navigator.clipboard.writeText(code).then(function(){
-    btn.textContent='已复制 ✓';
-    btn.classList.add('copied');
-    setTimeout(function(){
-      btn.textContent='复制代码';
-      btn.classList.remove('copied');
-    },2000);
-  });
+function fallbackCopy(cb){
+  var ta = document.createElement('textarea');
+  ta.value = SCRIPT_TEXT;
+  ta.style.position = 'fixed';
+  ta.style.left = '-9999px';
+  document.body.appendChild(ta);
+  ta.select();
+  try{ document.execCommand('copy'); cb(); }catch(e){ alert('复制失败，请手动选择文本复制'); }
+  document.body.removeChild(ta);
 }
+
+function copyMini(btn, id){
+  var el = document.getElementById(id);
+  var text = el.textContent;
+  function done(){
+    btn.textContent = '已复制 ✓';
+    btn.classList.add('ok');
+    setTimeout(function(){ btn.textContent = '复制'; btn.classList.remove('ok'); }, 2000);
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done).catch(done);
+  }else{ done(); }
+}
+
+loadScript();
 </script>
 
 </body>
