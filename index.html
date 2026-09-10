@@ -3,19 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>超星刷课助手 · 完整操作手册</title>
+<title>超星刷课助手 · 使用教程</title>
 <style>
   *{margin:0;padding:0;box-sizing:border-box}
   body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;background:#f5f5f7;color:#1d1d1f;line-height:1.7}
-  .hero{text-align:center;padding:56px 20px 40px;background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);color:#fff}
+  .hero{text-align:center;padding:52px 20px 36px;background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);color:#fff}
   .hero h1{font-size:2.3em;font-weight:700;margin-bottom:10px}
   .hero p{font-size:1.05em;opacity:.92;max-width:620px;margin:0 auto}
   .ver-pill{display:inline-block;margin-top:18px;background:rgba(255,255,255,.22);padding:7px 18px;border-radius:20px;font-size:.9em;font-weight:600}
   .container{max-width:820px;margin:0 auto;padding:28px 20px 10px}
 
-  .notice{background:#fff8e6;border:2px solid #ffc107;border-radius:14px;padding:20px 22px;margin-bottom:22px}
-  .notice .big{font-size:1.12em;font-weight:700;color:#8a5a00;display:block;margin-bottom:8px}
-  .notice p{color:#6b4c00;font-size:.95em}
+  .quick{background:#fff;border-radius:16px;padding:24px;margin-bottom:24px;box-shadow:0 4px 20px rgba(102,126,234,.15);border:2px solid #e3e6ff}
+  .quick h2{font-size:1.2em;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+  .quick-line{display:flex;align-items:center;gap:10px;padding:8px 0;font-size:.97em;color:#3a3a3c}
+  .quick-line .n{flex-shrink:0;width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;text-align:center;line-height:26px;font-size:.82em;font-weight:700}
+  .quick-line .arw{color:#c4c4cc;margin-left:auto;flex-shrink:0}
 
   .copy-hero{background:#fff;border-radius:16px;padding:30px 24px;margin-bottom:26px;box-shadow:0 4px 20px rgba(102,126,234,.18);text-align:center;border:2px solid #e3e6ff}
   .copy-hero h2{font-size:1.25em;margin-bottom:6px}
@@ -43,11 +45,6 @@
   .tip.warn{border-left-color:#ff9500;background:#fff4e6;color:#8a5a00}
   .tip.ok{border-left-color:#34c759;background:#e8f8e8;color:#1a6b2e}
 
-  .code-box{background:#1d1d1f;border-radius:10px;padding:16px;margin:12px 0;position:relative;overflow-x:auto}
-  .code-box code{color:#a8ff60;background:none;font-size:.84em;white-space:pre-wrap;word-break:break-all}
-  .copy-mini{position:absolute;top:9px;right:9px;background:#667eea;color:#fff;border:none;padding:6px 13px;border-radius:6px;cursor:pointer;font-size:.82em;font-weight:600}
-  .copy-mini.ok{background:#34c759}
-
   .explain{background:#fff;border-radius:16px;padding:24px;margin:26px 0;box-shadow:0 2px 12px rgba(0,0,0,.06)}
   .explain h3{font-size:1.12em;margin-bottom:12px}
   .explain ul{list-style:none}
@@ -68,7 +65,7 @@
   footer{text-align:center;padding:34px 20px;color:#86868b;font-size:.84em}
   @media(max-width:600px){
     .hero h1{font-size:1.7em}
-    .step-card,.explain,.faq,.share{padding:18px}
+    .step-card,.explain,.faq,.share,.quick{padding:18px}
     .big-btn{padding:16px 26px;font-size:1.02em}
   }
 </style>
@@ -78,26 +75,31 @@
 <div class="hero">
   <h1>🎓 超星刷课助手</h1>
   <p>自动 2 倍速播放 · 视频播完自动跳下一节 · 自动点击播放按钮</p>
-  <div class="ver-pill" id="verPill">⏳ 正在读取最新版本…</div>
+  <div class="ver-pill" id="verPill">⏳ 正在准备脚本…</div>
 </div>
 
 <div class="container">
 
-  <div class="notice">
-    <span class="big">🔑 最重要的一句话：你永远不需要"更新"脚本</span>
-    <p>本页面显示的<strong>永远是最新版</strong>。每次刷课前，只要打开本页 → 点一下"一键复制" → 粘贴到控制台就行。脚本以后无论怎么升级，你都不用做任何额外操作。</p>
+  <!-- 30秒上手 -->
+  <div class="quick">
+    <h2>⚡ 30 秒上手（先看这个）</h2>
+    <div class="quick-line"><span class="n">1</span><span>打开你的课程视频页面</span><span class="arw">→</span></div>
+    <div class="quick-line"><span class="n">2</span><span>按 <kbd>F12</kbd> 打开控制台，切到 <strong>Console</strong> 标签</span><span class="arw">→</span></div>
+    <div class="quick-line"><span class="n">3</span><span>回到本页，点下面的 <strong>「一键复制」</strong> 按钮</span><span class="arw">→</span></div>
+    <div class="quick-line"><span class="n">4</span><span>回到控制台，<kbd>Ctrl</kbd>+<kbd>V</kbd> 粘贴，按 <kbd>回车</kbd></span><span class="arw">→</span></div>
+    <div class="quick-line"><span class="n">5</span><span>视频右上角出现<strong>紫色浮窗</strong> = 成功，挂着就行</span><span class="arw">✅</span></div>
   </div>
 
   <!-- 一键复制 -->
   <div class="copy-hero">
-    <h2>📋 第一步：一键复制最新脚本</h2>
+    <h2>📋 一键复制脚本</h2>
     <div class="sub">点下面的按钮，完整脚本会复制到你的剪贴板</div>
-    <button class="big-btn" id="bigCopy" onclick="doCopy()">📋 一键复制最新脚本</button>
+    <button class="big-btn" id="bigCopy" onclick="doCopy()">📋 一键复制脚本</button>
     <div class="copy-meta" id="copyMeta">正在加载…</div>
   </div>
 
   <!-- 详细步骤 -->
-  <h2 class="sec">完整操作步骤（第一次使用）</h2>
+  <h2 class="sec">详细操作步骤</h2>
 
   <div class="step-card">
     <h3><span class="step-num">1</span> 打开课程视频页面</h3>
@@ -108,56 +110,44 @@
 
   <div class="step-card">
     <h3><span class="step-num">2</span> 打开浏览器控制台</h3>
-    <div class="sub"><span class="dot">A</span><span class="txt">在视频页面上按键盘 <kbd>F12</kbd>（笔记本可能要按 <kbd>Fn</kbd>+<kbd>F12</kbd>）</span></div>
-    <div class="sub"><span class="dot">B</span><span class="txt">页面右侧或下方会弹出一个开发者工具面板</span></div>
-    <div class="sub"><span class="dot">C</span><span class="txt">在面板顶部找到并点击 <strong>「Console」</strong> 标签（中文版叫「控制台」）</span></div>
-    <div class="tip warn">⚠️ 如果看不到 Console 标签，点面板顶部那个 <strong>»</strong> 更多按钮，里面能找到。</div>
+    <div class="sub"><span class="dot">A</span><span class="txt">在视频页面上按 <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>J</kbd>，会直接打开控制台</span></div>
+    <div class="sub"><span class="dot">B</span><span class="txt">或者：在页面空白处点<strong>鼠标右键</strong> → 选<strong>「检查」</strong> → 点顶部 <strong>Console</strong> 标签</span></div>
+    <div class="sub"><span class="dot">C</span><span class="txt">如果按 F12 没反应，多半是键盘把 F12 设成了功能键，改用上面两种方式</span></div>
+    <div class="tip warn">⚠️ 打开后如果停在 Elements 面板，记得点顶部的 <strong>Console</strong>（中文版叫「控制台」）标签切过去。</div>
   </div>
 
   <div class="step-card">
     <h3><span class="step-num">3</span> 复制脚本</h3>
-    <div class="sub"><span class="dot">A</span><span class="txt">回到<strong>本页面</strong>，点上方的 <strong>「📋 一键复制最新脚本」</strong> 大按钮</span></div>
+    <div class="sub"><span class="dot">A</span><span class="txt">回到<strong>本页面</strong>，点上方的 <strong>「📋 一键复制脚本」</strong> 大按钮</span></div>
     <div class="sub"><span class="dot">B</span><span class="txt">按钮变成绿色「✅ 已复制」就说明复制成功了</span></div>
-    <div class="tip">💡 如果本页和视频页在同一个浏览器窗口，可以用 <kbd>Ctrl</kbd>+<kbd>Tab</kbd> 来回切换标签页。</div>
+    <div class="tip">💡 本页和视频页如果在同一个浏览器窗口，用 <kbd>Ctrl</kbd>+<kbd>Tab</kbd> 切换标签页就行。</div>
   </div>
 
   <div class="step-card">
     <h3><span class="step-num">4</span> 粘贴并运行</h3>
-    <div class="sub"><span class="dot">A</span><span class="txt">切回<strong>视频页面</strong>的 Console 控制台</span></div>
-    <div class="sub"><span class="dot">B</span><span class="txt">在控制台里按 <kbd>Ctrl</kbd>+<kbd>V</kbd> 粘贴</span></div>
-    <div class="sub"><span class="dot">C</span><span class="txt">按 <kbd>回车</kbd>（Enter）执行</span></div>
-    <div class="tip warn">⚠️ 如果控制台弹出警告提示要求输入「allow pasting」，照着提示手动输入 <code>allow pasting</code> 再按回车，然后重新粘贴即可。（Chrome 的安全保护，只需做一次）</div>
+    <div class="sub"><span class="dot">A</span><span class="txt">切回<strong>视频页面</strong>的控制台，鼠标点一下最下面的输入行</span></div>
+    <div class="sub"><span class="dot">B</span><span class="txt">按 <kbd>Ctrl</kbd>+<kbd>V</kbd> 粘贴，再按 <kbd>回车</kbd> 执行</span></div>
+    <div class="tip warn">⚠️ 如果提示要先"允许粘贴"，照着提示在输入框里手动输入 <code>允许粘贴</code>（Edge 中文版）或 <code>allow pasting</code>（Chrome/英文版）后回车，再重新粘贴一次。<strong>只需做一次</strong>，以后不会再拦。</div>
   </div>
 
   <div class="step-card">
     <h3><span class="step-num">5</span> 确认启动成功</h3>
-    <div class="sub"><span class="dot">A</span><span class="txt">页面<strong>右上角</strong>出现一个<strong>紫色浮窗</strong>，写着「🎓 刷课 v6」</span></div>
+    <div class="sub"><span class="dot">A</span><span class="txt">页面<strong>右上角</strong>出现一个<strong>紫色浮窗</strong>，写着「🎓 刷课」</span></div>
     <div class="sub"><span class="dot">B</span><span class="txt">视频自动变成 <strong>2 倍速</strong> 开始播放</span></div>
     <div class="sub"><span class="dot">C</span><span class="txt">之后全自动：播完 → 滚到"下一节" → 点击 → 点播放按钮 → 继续</span></div>
     <div class="tip ok">✅ 看到紫色浮窗就成功了！之后可以关掉控制台，挂着就行。</div>
-  </div>
-
-  <!-- 为什么不用更新 -->
-  <div class="explain">
-    <h3>❓ 为什么你永远不用"更新脚本"？</h3>
-    <ul>
-      <li>脚本放在 GitHub 上，是一个<strong>固定网址</strong>，本页面每次都从这个网址读取<strong>最新内容</strong></li>
-      <li>我这边一旦升级脚本，你<strong>下次打开本页点复制，拿到的就是新版</strong>，不需要你做任何事</li>
-      <li>你唯一要做的动作就是：<strong>打开本页 → 点复制 → 粘贴到控制台</strong>，仅此而已</li>
-      <li>不需要 GitHub 账号、不需要 token、不需要上传文件、不需要装任何插件</li>
-    </ul>
   </div>
 
   <!-- 每次使用 -->
   <div class="explain">
     <h3>🔁 以后每次刷课怎么做？</h3>
     <ul>
-      <li>打开视频页面 → <kbd>F12</kbd> → Console</li>
+      <li>打开视频页面 → 打开控制台</li>
       <li>打开本页 → 点「一键复制」</li>
       <li>切回视频页 → <kbd>Ctrl</kbd>+<kbd>V</kbd> → <kbd>回车</kbd></li>
       <li>看到紫色浮窗，挂着就行</li>
     </ul>
-    <div class="tip">💡 熟练之后整个流程不超过 10 秒。</div>
+    <div class="tip">💡 熟练之后整个流程不超过 10 秒。本页每次都会自动读取<strong>最新版</strong>脚本，所以每次来这儿点复制，拿到的都是最新的。</div>
   </div>
 
   <!-- 分享 -->
@@ -165,7 +155,7 @@
     <h3>🤝 想分享给别人？</h3>
     <p style="font-size:.94em;color:#4a4a6a">直接把下面这个网址发给他，对方打开后按同样的步骤操作即可，<strong>不需要你再教他任何东西</strong>：</p>
     <div class="url">https://yymushroom.github.io/cx-helper/</div>
-    <div class="tip ok">✅ 页面里有一键复制按钮和图文步骤，对方照着做就行。</div>
+    <div class="tip ok">✅ 页面里有一键复制按钮和图文步骤，对方照着做就行。他<strong>不需要注册、不需要装插件、不需要懂技术</strong>。</div>
   </div>
 
   <!-- FAQ -->
@@ -178,13 +168,18 @@
     </div>
 
     <div class="faq-item">
-      <div class="q">控制台粘贴后提示要输入 allow pasting？</div>
-      <div class="a">这是 Chrome 的安全保护。在控制台里手动输入 <code>allow pasting</code> 后回车，然后再粘贴一次脚本即可。只需做一次。</div>
+      <div class="q">控制台提示要先"允许粘贴"？</div>
+      <div class="a">这是浏览器的安全保护。Edge 中文版输入 <code>允许粘贴</code>，Chrome 或英文版输入 <code>allow pasting</code>，回车后再粘贴一次脚本即可。只需做一次。</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="q">按 F12 没反应？</div>
+      <div class="a">台式机键盘常把 F12 设成音量/亮度键。改用 <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>J</kbd>，或在页面空白处点右键 → 「检查」。</div>
     </div>
 
     <div class="faq-item">
       <div class="q">粘贴回车后没有任何反应？</div>
-      <div class="a">① 确认粘贴的是完整脚本（以 <code>//</code> 或 <code>/*</code> 开头的注释行开始）；② 确认在 Console 标签而不是 Elements 标签；③ 确认当前页面是视频播放页，不是平台首页。</div>
+      <div class="a">① 确认粘贴的是完整脚本；② 确认停在 Console 标签而不是 Elements；③ 确认当前页面是视频播放页，不是平台首页。</div>
     </div>
 
     <div class="faq-item">
@@ -194,12 +189,12 @@
 
     <div class="faq-item">
       <div class="q">视频播完没有自动跳下一节？</div>
-      <div class="a">可能是这个平台的"下一节"按钮样式比较特殊。按 <kbd>F12</kbd> → 用左上角的箭头工具点一下"下一节"按钮 → 把它的 class 名发给我，我加上就能修好。</div>
+      <div class="a">可能是这个平台的"下一节"按钮样式比较特殊。打开控制台，用左上角的箭头工具点一下"下一节"按钮 → 把它的 class 名发给开发者，加上就能修好。</div>
     </div>
 
     <div class="faq-item">
       <div class="q">每次都要重新粘贴，好麻烦？</div>
-      <div class="a">目前控制台方式是 100% 可靠的。书签方式虽然能免去每次粘贴，但会被部分平台的 CSP 安全策略拦截（你之前遇到过）。如果你想要，我可以帮你做一版免粘贴的方案。</div>
+      <div class="a">目前控制台方式是 100% 可靠的。书签方式虽然能免去每次粘贴，但会被部分平台的 CSP 安全策略拦截，所以推荐用控制台方式。</div>
     </div>
 
     <div class="faq-item">
@@ -209,7 +204,7 @@
   </div>
 
   <footer>
-    <p>超星学习通自动刷课助手 v6 · 托管于 GitHub Pages</p>
+    <p>超星学习通自动刷课助手 · 托管于 GitHub Pages</p>
     <p>仅供学习交流使用 · 请遵守平台相关规定</p>
   </footer>
 
@@ -230,7 +225,7 @@ function loadScript(){
       SCRIPT_TEXT = t;
       var m = t.match(/刷课\s*v[0-9.]+/);
       var ver = m ? m[0] : '最新版';
-      pill.textContent = '✅ 当前最新版本：' + ver;
+      pill.textContent = '✅ 脚本已就绪（' + ver + '）';
       meta.textContent = '脚本已就绪（' + t.length + ' 字符）· 点击上方按钮即可复制';
     })
     .catch(function(){
@@ -246,7 +241,7 @@ function doCopy(){
     btn.textContent = '⏳ 脚本还没加载好，请稍等…';
     btn.classList.add('err');
     setTimeout(function(){
-      btn.textContent = '📋 一键复制最新脚本';
+      btn.textContent = '📋 一键复制脚本';
       btn.classList.remove('err');
     }, 2000);
     return;
@@ -256,7 +251,7 @@ function doCopy(){
     btn.classList.add('ok');
     meta.textContent = '已复制到剪贴板 · 切回视频页面，按 Ctrl+V 粘贴后回车';
     setTimeout(function(){
-      btn.textContent = '📋 一键复制最新脚本';
+      btn.textContent = '📋 一键复制脚本';
       btn.classList.remove('ok');
     }, 4000);
   }
@@ -276,19 +271,6 @@ function fallbackCopy(cb){
   ta.select();
   try{ document.execCommand('copy'); cb(); }catch(e){ alert('复制失败，请手动选择文本复制'); }
   document.body.removeChild(ta);
-}
-
-function copyMini(btn, id){
-  var el = document.getElementById(id);
-  var text = el.textContent;
-  function done(){
-    btn.textContent = '已复制 ✓';
-    btn.classList.add('ok');
-    setTimeout(function(){ btn.textContent = '复制'; btn.classList.remove('ok'); }, 2000);
-  }
-  if(navigator.clipboard && navigator.clipboard.writeText){
-    navigator.clipboard.writeText(text).then(done).catch(done);
-  }else{ done(); }
 }
 
 loadScript();
