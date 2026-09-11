@@ -74,7 +74,7 @@
 
 <div class="hero">
   <h1>🎓 超星刷课助手</h1>
-  <p>自动 2 倍速播放 · 视频播完自动跳下一节 · 自动点击播放按钮</p>
+  <p>自动 2 倍速播放 · 视频播完自动跳下一节 · 空小节自动跳过 · 自动点击播放按钮</p>
   <div class="ver-pill" id="verPill">⏳ 正在准备脚本…</div>
 </div>
 
@@ -135,7 +135,20 @@
     <div class="sub"><span class="dot">A</span><span class="txt">页面<strong>右上角</strong>出现一个<strong>紫色浮窗</strong>，写着「🎓 刷课」</span></div>
     <div class="sub"><span class="dot">B</span><span class="txt">视频自动变成 <strong>2 倍速</strong> 开始播放</span></div>
     <div class="sub"><span class="dot">C</span><span class="txt">之后全自动：播完 → 滚到"下一节" → 点击 → 点播放按钮 → 继续</span></div>
+    <div class="sub"><span class="dot">D</span><span class="txt">遇到「暂无内容」的空白小节会自动再点一次"下一节"，不用管</span></div>
     <div class="tip ok">✅ 看到紫色浮窗就成功了！之后可以关掉控制台，挂着就行。</div>
+  </div>
+
+  <!-- 新版特性 -->
+  <div class="explain">
+    <h3>🆕 新版本解决了什么？</h3>
+    <ul>
+      <li><strong>空小节自动跳过</strong>：有些章下面挂着 2 个小节，第 2 个是「暂无内容」的空白页。以前会卡在这里，现在检测到空小节会自动再点一次"下一节"</li>
+      <li><strong>不会多点也不会漏点</strong>：只有确实看到"暂无内容"才补点一次；只有一个正常小节时绝不会多按</li>
+      <li><strong>加载慢也不会误判</strong>：点完"下一节"会先等页面加载完再判断，网络慢时不慌</li>
+      <li><strong>连续空小节也扛得住</strong>：最多连续跳 30 个，到课程末尾自动停下</li>
+      <li>浮窗新增「自动跳过空小节」开关，想关掉随时关</li>
+    </ul>
   </div>
 
   <!-- 每次使用 -->
@@ -195,6 +208,16 @@
     <div class="faq-item">
       <div class="q">每次都要重新粘贴，好麻烦？</div>
       <div class="a">目前控制台方式是 100% 可靠的。书签方式虽然能免去每次粘贴，但会被部分平台的 CSP 安全策略拦截，所以推荐用控制台方式。</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="q">卡在「暂无内容」的空白小节上不动了？</div>
+      <div class="a">新版已自动处理：检测到空小节会自动再点一次"下一节"。如果你用的是旧版，重新到本页点一次「一键复制」拿最新脚本即可。若浮窗里「自动跳过空小节」被取消勾选，勾回来就行。</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="q">会不会把正常的小节也当成空的，多按一次"下一节"？</div>
+      <div class="a">不会。只有页面上确实出现"暂无内容"这类空状态、并且连续两次确认、同时没有任何播放器时，才会补点一次。正常小节里只要有视频或播放按钮，就只点一次、直接开始播放。</div>
     </div>
 
     <div class="faq-item">
